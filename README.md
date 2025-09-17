@@ -1,75 +1,48 @@
 # Stereo AI CopyForge
 
-Stereo AI CopyForge is a ReAct agent–driven data synthesis pipeline that converts marketing scripts into structured datasets for tone-mimicking and instruction-following fine-tuning (currently OpenAI-only). It combines OpenAI chat models with Tavily search to extract grounded summaries, key facts, and creative briefs from raw social-media style copy.
+Stereo AI CopyForge is a ReAct agent–driven pipeline that restructures marketing scripts into instruction datasets for tone mimicry and instruction-following fine-tuning. It currently targets OpenAI chat models and enriches each row with Tavily-grounded context.
 
-## Features
-- **Agent pipeline**: LangGraph ReAct agent with Tavily search produces `<CORE_EVENT>`, `<KEY_DETAILS>`, and `<PROMO_PURPOSE>` annotations for each script.
-- **Instruction dataset builder**: Converts annotated rows into instruction-first chat records ready for fine-tuning (JSONL or JSON).
-- **Streamlit front-end**: "Stereo AI CopyForge" web UI with bilingual (EN/中文) controls for uploading CSVs and exporting structured JSONL.
-- **Sampling utilities**: Command line helpers for running the pipeline on small subsets (see `generate_samples.py`).
-- **Configurable rate limits**: Threaded execution with RPM throttling, timeouts, and progress reporting.
+## Highlights
+- **LangGraph agent**: Produces `<CORE_EVENT>`, `<KEY_DETAILS>`, and `<PROMO_PURPOSE>` blocks using OpenAI + Tavily.
+- **Dataset builder**: Converts agent output into instruction-first JSON/JSONL records.
+- **Streamlit UI**: Bilingual (EN/中文) front-end for CSV upload, parameter tuning, and JSONL download.
+- **Batch controls**: Threaded execution with configurable RPM limits and timeouts.
+- **CLI utility**: `generate_samples.py` processes the first *N* rows for quick spot checks.
 
-## Requirements
-- Python 3.10+
-- OpenAI API access (chat completions)
-- Tavily API key
+## Quick start
+1. **Install dependencies**
+   ```bash
+   python -m venv .venv
+   source .venv/bin/activate
+   pip install -r requirements.txt
+   ```
+2. **Provide credentials** (env vars or `.env`)
+   ```bash
+   export OPENAI_API_KEY="sk-..."
+   export TAVILY_API_KEY="tvly-..."
+   ```
+3. **Launch Streamlit UI**
+   ```bash
+   streamlit run frontend.py
+   ```
+   - Choose interface language, supply API keys, upload a CSV (default script column `脚本`), adjust batch/RPM, then run the agent to export JSONL.
+4. **Run via CLI**
+   ```bash
+   python generate_samples.py --limit 3 --language zh
+   ```
+   Outputs are written to `generated/agent_runs/`.
 
-Install dependencies:
+## Module overview
+- `agent_pipeline.py` – LangGraph pipeline, parsing helpers, dataset builder.
+- `frontend.py` – Stereo AI CopyForge Streamlit interface.
+- `generate_samples.py` – CLI entry for sampling runs.
+- `generated/` – sample outputs (git-ignored).
 
-```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-```
-
-## Configuration
-Export the required API keys (or place them in a local `.env` file):
-
-```bash
-export OPENAI_API_KEY="sk-..."
-export TAVILY_API_KEY="tvly-..."
-```
-
-Optional: `python-dotenv` automatically loads `.env` when modules are imported.
-
-## Usage
-
-### Streamlit front-end
-```bash
-streamlit run frontend.py
-```
-1. Choose interface language (English/中文) in the sidebar.
-2. Provide OpenAI and Tavily keys.
-3. Upload a CSV containing a marketing script column (default `脚本`).
-4. Adjust batch, RPM, and output filename settings as needed.
-5. Click **Run agent** to generate annotated JSONL and download it from the UI.
-
-### Programmatic pipeline
-```bash
-python generate_samples.py --limit 3 --language zh
-```
-This loads `CSV/train311.csv`, runs the agent on the first three rows, and saves JSONL into `generated/agent_runs/`.
-
-### Library usage
-```python
-from agent_pipeline import AgentPipeline, AgentPipelineSettings
-
-settings = AgentPipelineSettings(language="zh", input_column="脚本")
-pipeline = AgentPipeline(None, None, settings)
-processed_df, stats = pipeline.run(df, row_limit=10)
-```
-
-## Repository layout
-- `agent_pipeline.py` – core LangGraph pipeline, extraction helpers, and dataset builder.
-- `Synthesizer.py` – CSV-to-instruction dataset converter.
-- `frontend.py` – Streamlit UI (Stereo AI CopyForge).
-- `generate_samples.py` – CLI driver for quick sampling runs.
-- `generated/` – sample outputs (ignored by git).
-
-## Development notes
-- `.env` is ignored by git; do not commit API keys.
-- When adding dependencies, update `requirements.txt` and document usage here.
-- Prefer `rg` for searches when working in the repo.
+## Notes
+- Requires Python ≥3.10, OpenAI API access, and a Tavily API key.
+- `.env` is ignored; do not commit secrets.
+- Update `requirements.txt` when introducing new dependencies.
+- CopyForge does not audit or assume responsibility for the datasets you process—ensure you have rights to any content you submit.
 
 ## License
-MIT (or update as appropriate).
+MIT (update as needed).

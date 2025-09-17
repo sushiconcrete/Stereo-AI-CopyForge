@@ -1,6 +1,5 @@
-"""Stereo AI annotation pipeline package."""
+"""Stereo AI CopyForge package."""
 
-from .Synthesizer import Synthesizer, SynthesisConfig, synthesize, PROMPT_VARIANTS
 from .agent_pipeline import (
     AgentPipeline,
     AgentPipelineSettings,
@@ -11,10 +10,6 @@ from .agent_pipeline import (
 )
 
 __all__ = [
-    "Synthesizer",
-    "SynthesisConfig",
-    "synthesize",
-    "PROMPT_VARIANTS",
     "AgentPipeline",
     "AgentPipelineSettings",
     "LANGUAGE_PROMPTS",
