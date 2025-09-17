@@ -16,6 +16,8 @@ __pycache__/
 
 # Generated datasets
 /generated/
+*.csv
+CSV/
 
 # Streamlit cache
 .streamlit/
