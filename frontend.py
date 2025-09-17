@@ -1,4 +1,4 @@
-"""Streamlit frontend for Stereo AI CopyForge."""
+"""Streamlit frontend for Stereo AI."""
 from __future__ import annotations
 
 import io
@@ -34,13 +34,13 @@ except ImportError:  # pragma: no cover - allows `python frontend.py`
 
 OUTPUT_DIR = Path(__file__).resolve().parent / "generated" / "agent_runs"
 
-PRODUCT_NAME_EN = "Stereo AI CopyForge"
+PRODUCT_NAME_EN = "Stereo AI"
 PRODUCT_TAGLINE_EN = (
     "A ReAct agent–driven data synthesis pipeline that converts marketing scripts "
     "into structured datasets for tone-mimicking and instruction-following fine-tuning "
     "(currently OpenAI-only)."
 )
-PRODUCT_NAME_ZH = "Stereo AI CopyForge"
+PRODUCT_NAME_ZH = "Stereo AI"
 PRODUCT_TAGLINE_ZH = (
     "基于 ReAct 代理的数据合成流水线，将营销脚本文案加工为可用于语气模仿"
     "与指令跟随微调的结构化数据集（目前仅支持 OpenAI 模型）。"

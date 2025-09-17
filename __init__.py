@@ -1,4 +1,4 @@
-"""Stereo AI CopyForge package."""
+"""Stereo AI package."""
 
 from .agent_pipeline import (
     AgentPipeline,

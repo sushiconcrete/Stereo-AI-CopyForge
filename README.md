@@ -1,6 +1,6 @@
-# Stereo AI CopyForge
+# Stereo AI
 
-Stereo AI CopyForge is a ReAct agent–driven pipeline that restructures marketing scripts into instruction datasets for tone mimicry and instruction-following fine-tuning. It currently targets OpenAI chat models and enriches each row with Tavily-grounded context.
+Stereo AI is a ReAct agent–driven pipeline that restructures marketing scripts into instruction datasets for tone mimicry and instruction-following fine-tuning. It currently targets OpenAI chat models and enriches each row with Tavily-grounded context.
 
 ## Highlights
 - **LangGraph agent**: Produces `<CORE_EVENT>`, `<KEY_DETAILS>`, and `<PROMO_PURPOSE>` blocks using OpenAI + Tavily.
@@ -34,7 +34,7 @@ Stereo AI CopyForge is a ReAct agent–driven pipeline that restructures marketi
 
 ## Module overview
 - `agent_pipeline.py` – LangGraph pipeline, parsing helpers, dataset builder.
-- `frontend.py` – Stereo AI CopyForge Streamlit interface.
+- `frontend.py` – Stereo AI Streamlit interface.
 - `generate_samples.py` – CLI entry for sampling runs.
 - `generated/` – sample outputs (git-ignored).
 
@@ -42,7 +42,7 @@ Stereo AI CopyForge is a ReAct agent–driven pipeline that restructures marketi
 - Requires Python ≥3.10, OpenAI API access, and a Tavily API key.
 - `.env` is ignored; do not commit secrets.
 - Update `requirements.txt` when introducing new dependencies.
-- CopyForge does not audit or assume responsibility for the datasets you process—ensure you have rights to any content you submit.
+- Stereo AI does not audit or assume responsibility for the datasets you process—ensure you have rights to any content you submit.
 
 ## License
-MIT (update as needed).
+MIT License © 2025 Stereo AI.

@@ -1,4 +1,4 @@
-"""Stereo AI CopyForge agent pipeline for marketing-script dataset synthesis."""
+"""Stereo AI agent pipeline for marketing-script dataset synthesis."""
 from __future__ import annotations
 
 import os
